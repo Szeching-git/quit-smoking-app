@@ -7,7 +7,12 @@ const router = Router();
 router.use(authMiddleware);
 
 function generateInviteCode() {
-  return crypto.randomBytes(4).toString('hex').toUpperCase().slice(0, 6);
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) {
+    code += chars[crypto.randomInt(0, chars.length)];
+  }
+  return code;
 }
 
 // POST /api/groups — create group
