@@ -3,6 +3,7 @@ import cors from 'cors';
 import { initDatabase } from './db.js';
 import authRoutes from './routes/auth.js';
 import recordsRouter from './routes/records.js';
+import groupsRouter from './routes/groups.js';
 import healthRouter from './routes/health.js';
 
 const app = express();
@@ -17,6 +18,7 @@ initDatabase();
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/records', recordsRouter);
+app.use('/api/groups', groupsRouter);
 app.use('/api/health', healthRouter);
 
 // Health check
