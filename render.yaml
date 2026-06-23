@@ -1,0 +1,13 @@
+# render.yaml — Render Blueprint (可选，不用这个也可以直接在网页配置)
+services:
+  - type: web
+    name: quit-smoking-app
+    env: node
+    region: singapore  # 亚洲节点，访问更快
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 18
