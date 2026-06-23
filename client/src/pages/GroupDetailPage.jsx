@@ -50,24 +50,24 @@ export default function GroupDetailPage() {
   return (
     <div className="space-y-6">
       {/* Group header */}
-      <div className="bg-white rounded-2xl p-6 shadow-sm">
-        <button onClick={() => navigate('/groups')} className="text-gray-400 hover:text-gray-600 mb-3 block">&larr; 返回</button>
-        <div className="flex items-start justify-between">
+      <div className="bg-white rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm">
+        <button onClick={() => navigate('/groups')} className="text-gray-400 hover:text-gray-600 mb-3 block text-sm">&larr; 返回</button>
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-gray-800">{group.name}</h1>
-            <p className="text-gray-500 text-sm mt-1">
+            <h1 className="text-lg md:text-xl font-bold text-gray-800">{group.name}</h1>
+            <p className="text-gray-500 text-xs md:text-sm mt-1">
               {group.member_count} 位成员
             </p>
           </div>
           <button onClick={copyInviteCode}
-            className="px-4 py-2 bg-gray-50 text-gray-600 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-            {copied ? '✅ 已复制' : `📋 ${group.invite_code}`}
+            className="self-start px-4 py-2.5 md:py-2 bg-gray-50 text-gray-600 rounded-lg hover:bg-gray-100 transition-colors text-sm active:bg-gray-200">
+            {copied ? '✅ 已复制' : `📋 邀请码: ${group.invite_code}`}
           </button>
         </div>
       </div>
 
       {/* Like feed */}
-      <div className="bg-white rounded-xl p-5 shadow-sm">
+      <div className="bg-white rounded-xl p-4 md:p-5 shadow-sm">
         <h3 className="text-sm font-medium text-gray-500 mb-3">💚 今日点赞动态</h3>
         <LikeFeed likes={likes} />
       </div>
@@ -82,7 +82,7 @@ export default function GroupDetailPage() {
         </div>
       </div>
 
-      <p className="text-center text-xs text-gray-400 py-2">每天可为每位成员点赞一次，互相鼓励吧！</p>
+      <p className="text-center text-xs text-gray-400 py-2 pb-4">每天可为每位成员点赞一次，互相鼓励吧！</p>
     </div>
   );
 }

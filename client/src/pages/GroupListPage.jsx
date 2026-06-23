@@ -30,18 +30,18 @@ export default function GroupListPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">👥 我的互助小组</h1>
-          <p className="text-gray-500 mt-1">和小伙伴们一起戒烟，互相鼓励</p>
+          <h1 className="text-xl md:text-2xl font-bold text-gray-800">👥 我的互助小组</h1>
+          <p className="text-gray-500 mt-1 text-sm">和小伙伴们一起戒烟，互相鼓励</p>
         </div>
         <div className="flex gap-2">
           <button onClick={() => setShowJoin(true)}
-            className="px-4 py-2 bg-green-50 text-green-600 rounded-lg hover:bg-green-100 transition-colors text-sm font-medium">
+            className="flex-1 sm:flex-none px-4 py-3 sm:py-2 bg-green-50 text-green-600 rounded-lg hover:bg-green-100 transition-colors text-sm font-medium active:bg-green-200">
             + 加入小组
           </button>
           <button onClick={() => navigate('/groups/create')}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium">
+            className="flex-1 sm:flex-none px-4 py-3 sm:py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium active:bg-blue-800">
             + 创建小组
           </button>
         </div>

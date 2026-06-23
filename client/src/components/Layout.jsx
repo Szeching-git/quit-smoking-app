@@ -5,7 +5,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <main className="max-w-4xl mx-auto px-4 py-6">
+      <main className="max-w-4xl mx-auto px-4 py-4 md:py-6 pb-20 md:pb-6">
         <Outlet />
       </main>
     </div>
